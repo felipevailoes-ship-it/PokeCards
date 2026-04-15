@@ -21,17 +21,22 @@ async function renderCard(pokemon) {
     const card = document.getElementById('card');
     card.innerHTML = 
     `
-        <div class="card> 
+        <div class="card"> 
             <img src="${pokemon.image}">
             <p>${pokemon.name}</p>
-            <button onclick="addToDeck(${pokemon.id}, '${pokemon.name}', '${pokemon.image}')">
+            <button id="saveBtn">
             Guardar
             </button>
         </div>
     `;
-} 
 
-window.addToDeck = async function (id, name, image){
+    document.getElementById('saveBtn')
+    .addEventListener('click', ()=>{
+        addToDeck(pokemon.id.toString(), pokemon.name, pokemon.image);
+    });
+}
+
+async function addToDeck(id, name, image){
 
     await savePokemon({id, name, image});
     loadDeck();
@@ -42,6 +47,7 @@ async function loadDeck(){
     const result = await getDeck();
     const deck = document.getElementById('deck');
     deck.innerHTML = '';
+
     result.rows.forEach(row => {
         const pokemon = row.doc;
         deck.innerHTML += `
@@ -54,4 +60,3 @@ async function loadDeck(){
     });
 }
 
-loadDeck();

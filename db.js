@@ -5,18 +5,19 @@ export async function savePokemon(pokemon) {
         const existing = await db.get(pokemon.id.toString());
         existing.level += 1;
         await db.put(existing);
-     } catch (err) {
+     } catch {
        await db.put(
             {
                 _id: pokemon.id.toString(),
                 name: pokemon.name,
                 image: pokemon.image,
                 level: 1
-            });
-     }
+            }
+        );
+     };
 }
 
 export async function getDeck(){
-    const result = await db.allDocs({include_docs: true});
-    return result;
+    return await db.allDocs({include_docs: true});
+    
 }
